@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SLWS Runtime</title>
+</head>
+<body>
+  <main>
+    <h1>SLWS Runtime</h1>
+    <pre id="slws-output">Carregando o programa SLWS...</pre>
+  </main>
+  <script type="module">
+    import { SLWS } from './slws.js';
+
+    const output = document.querySelector('#slws-output');
+    try {
+      const result = await SLWS.runURL('./examples/main.slws');
+      output.textContent = result.output.join('\n');
+    } catch (error) {
+      output.textContent = `${error.code || error.name}: ${error.message}`;
+      console.error(error);
+    }
+  </script>
+</body>
+</html>

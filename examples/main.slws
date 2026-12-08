@@ -1,0 +1,8 @@
+SYSTEM SLWSExample
+VERSION 0.1.0
+
+FUNCTION Main
+    PRINT "SLWS Runtime carregado com sucesso"
+END
+
+START Main
